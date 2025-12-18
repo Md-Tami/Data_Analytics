@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Analytics Learning Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --success: #4cc9f0;
+            --basic: #2a9d8f;
+            --intermediate: #e9c46a;
+            --advanced: #e76f51;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f5f7ff;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: white;
+            color: var(--primary);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Sections */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* Learning Path Tabs */
+        .learning-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .tab-btn {
+            padding: 0.8rem 2rem;
+            background-color: white;
+            border: 2px solid var(--light-gray);
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Level Cards */
+        .level-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .level-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .level-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            padding: 1.5rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .basic .card-header {
+            background-color: var(--basic);
+        }
+
+        .intermediate .card-header {
+            background-color: var(--intermediate);
+        }
+
+        .advanced .card-header {
+            background-color: var(--advanced);
+        }
+
+        .level-title {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .duration {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .week-topic {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .week-topic:last-child {
+            margin-bottom: 0;
+            border-bottom: none;
+        }
+
+        .week-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .topic-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .resources {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 0.8rem;
+        }
+
+        .resource-link {
+            background-color: var(--light-gray);
+            padding: 0.5rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            text-decoration: none;
+            color: var(--dark);
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .resource-link:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Projects Section */
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .project-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-header {
+            padding: 1.5rem;
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .project-level {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .beginner-level {
+            background-color: var(--basic);
+        }
+
+        .intermediate-level {
+            background-color: var(--intermediate);
+            color: var(--dark);
+        }
+
+        .advanced-level {
+            background-color: var(--advanced);
+        }
+
+        .project-body {
+            padding: 1.5rem;
+        }
+
+        .project-tasks {
+            margin: 1rem 0;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 0.8rem;
+        }
+
+        .task-item i {
+            color: var(--primary);
+            margin-top: 3px;
+        }
+
+        .project-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .tool-tag {
+            background-color: var(--light);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            border: 1px solid var(--light-gray);
+        }
+
+        .dataset-link {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            margin-top: 0.5rem;
+        }
+
+        .dataset-link:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Progress Tracker */
+        .progress-section {
+            background-color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 4rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .progress-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .progress-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            background-color: var(--light);
+            border-radius: 10px;
+        }
+
+        .progress-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .progress-checkbox {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+        }
+
+        .progress-bar {
+            flex-grow: 1;
+            height: 10px;
+            background-color: var(--light-gray);
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 0 1rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary);
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .level-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                z-index: 100;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                text-align: center;
+                padding: 0.8rem 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                padding: 3rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .tab-btn {
+                padding: 0.6rem 1.5rem;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            
+            .projects-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .progress-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .progress-bar {
+                width: 100%;
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Data Analytics Hub</span>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#learning-path">Learning Path</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#progress">Progress</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Master Data Analytics Step-by-Step</h1>
+            <p>Structured learning path with daily topics, video resources, and hands-on projects. Progress from beginner to advanced level in 2 month.</p>
+            <a href="#learning-path" class="cta-button">Start Learning Today</a>
+        </div>
+    </section>
+
+    <!-- Learning Path Section -->
+    <section class="container" id="learning-path">
+        <div class="section-header">
+            <h2>Learning Path</h2>
+            <p>Follow our structured curriculum day by day</p>
+        </div>
+        
+        <div class="learning-tabs">
+            <button class="tab-btn active" data-level="basic">Basic Level</button>
+            <button class="tab-btn" data-level="intermediate">Intermediate Level</button>
+            <button class="tab-btn" data-level="advanced">Advanced Level</button>
+        </div>
+        
+        <div class="level-cards" id="levelCards">
+            <!-- Level cards will be populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="container" id="projects">
+        <div class="section-header">
+            <h2>Hands-On Projects</h2>
+            <p>Apply your skills with real-world projects</p>
+        </div>
+        
+        <div class="projects-container" id="projectsContainer">
+            <!-- Projects will be populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Progress Tracker -->
+    <section class="container" id="progress">
+        <div class="section-header">
+            <h2>Your Learning Progress</h2>
+            <p>Track your journey through the curriculum</p>
+        </div>
+        
+        <div class="progress-section">
+            <div class="progress-container" id="progressContainer">
+                <!-- Progress items will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Data for the learning path with actual resource links
+        const learningData = {
+            basic: {
+                title: "Basic Level",
+                duration: "1-3 Weeks",
+                color: "basic",
+                topics: [
+                    {
+                        week: "Week 1",
+                        title: "Foundations",
+                        topicsList: [
+                            "What is Data Analytics?",
+                            "Types of Data Analytics",
+                            "Data Analytics Lifecycle"
+                        ],
+                        resources: [
+                            {type: "video", text: "Intro to Data Analytics", link: "https://www.youtube.com/watch?v=yZvFH7B6gKI"},
+                            {type: "article", text: "Data Analytics vs Data Science", link: "https://www.geeksforgeeks.org/data-science/data-science-vs-data-analytics/"},
+                            {type: "tool", text: "Excel Basics Tutorial", link: "https://www.excel-easy.com/"}
+                        ]
+                    },
+                    {
+                        week: "Week 2",
+                        title: "Excel for Analytics",
+                        topicsList: [
+                            "Data cleaning in Excel",
+                            "Pivot Tables and Charts",
+                            "Basic Excel functions (LOOKUP, LOGICAL, AGGREGATION, DATA VALIDATION & CLEANING FUNCTIONS, FORECASTING & TREND ANALYSIS)"
+                        ],
+                        resources: [
+                            {type: "video", text: "Excel Series (1 videos)", link: "https://www.youtube.com/watch?v=7lU-pz_wBXY"},
+                            {type: "dataset", text: "Sales Data Exercise", link: "https://www.kaggle.com/datasets/kyanyoga/sample-sales-data"},
+                            {type: "cheatsheet", text: "Excel Formulas PDF", link: "https://exceljet.net/excel-formulas-and-functions"}
+                        ]
+                    },
+                    {
+                        week: "Week 3",
+                        title: "Introduction to SQL",
+                        topicsList: [
+                            "Basic SQL queries (DDL, DML, DCL, TCL)",
+                            "GROUP BY functions (Count, Sum, Avg, Min, Max, Corr, Stddev,)",
+                            "JOIN basics (INNER JOIN, LEFT JOIN, RIGHT JOIN, FULL OUTER JOIN)"
+                        ],
+                        resources: [
+                            {type: "interactive", text: "SQLZoo Exercises", link: "https://sqlzoo.net/"},
+                            {type: "video", text: "SQL in 1 video", link: "https://www.youtube.com/watch?v=HXV3zeQKqGY"},
+                            {type: "practice", text: "SQL Practice Online", link: "https://www.interviewmaster.ai/"}
+                        ]
+                    }
+                ]
+            },
+            intermediate: {
+                title: "Intermediate Level",
+                duration: "4-6 Weeks",
+                color: "intermediate",
+                topics: [
+                    {
+                        week: "Week 4",
+                        title: "Advanced SQL & Databases",
+                        topicsList: [
+                            "Window functions",
+                            "CTEs and Subqueries",
+                            "Query optimization"
+                        ],
+                        resources: [
+                            {type: "video", text: "Advanced SQL Course", link: "https://www.youtube.com/watch?v=D_0Veya2XAY&list=PLNcg_FV9n7qZY_2eAtUzEUulNjTJREhQe"},
+                            {type: "practice", text: "Interview Master", link: "https://www.interviewmaster.ai/"},
+                            {type: "article", text: "Database Design Guide", link: "https://www.guru99.com/database-design.html"}
+                        ]
+                    },
+                    {
+                        week: "Week 5",
+                        title: "Python for Data Analytics",
+                        topicsList: [
+                            "Python basics",
+                            "Pandas for data manipulation",
+                            "Data visualization"
+                        ],
+                        resources: [
+                            {type: "video", text: "Python Playlist", link: "https://www.youtube.com/watch?v=EsDFiZPljYo&list=PLWKjhJtqVAblvI1i46ScbKV2jH1gdL7VQ"},
+                            {type: "interactive", text: "Jupyter Notebooks", link: "https://jupyter.org/try"},
+                            {type: "practice", text: "Kaggle Courses", link: "https://www.kaggle.com/learn/python"}
+                        ]
+                    },
+                    {
+                        week: "Week 6",
+                        title: "Statistics for Analytics",
+                        topicsList: [
+                            "Descriptive statistics",
+                            "Probability basics",
+                            "Hypothesis testing"
+                        ],
+                        resources: [
+                            {type: "video", text: "Statistics for Analysts", link: "https://www.youtube.com/watch?v=xxpc-HPKN28"},
+                            {type: "book", text: "Naked Statistics", link: "https://www.amazon.com/Naked-Statistics-Stripping-Dread-Data/dp/039334777X"},
+                            {type: "tool", text: "Statistical Calculators", link: "https://www.socscistatistics.com/tests/"}
+                        ]
+                    }
+                ]
+            },
+            advanced: {
+                title: "Advanced Level",
+                duration: "7-9 Weeks",
+                color: "advanced",
+                topics: [
+                    {
+                        week: "Week 7",
+                        title: "Business Intelligence Tools",
+                        topicsList: [
+                            "Power BI/Tableau fundamentals",
+                            "Creating dashboards",
+                            "Data storytelling"
+                        ],
+                        resources: [
+                            {type: "video", text: "Building Dashboards", link: "https://www.youtube.com/watch?v=AGrl-H87pRU"},
+                            {type: "tool", text: "Tableau Public", link: "https://public.tableau.com/app/discover"},
+                            {type: "case", text: "Business Dashboards", link: "https://www.tableau.com/learn/articles/business-intelligence-examples"}
+                        ]
+                    },
+                    {
+                        week: "Week 8",
+                        title: "Machine Learning Basics",
+                        topicsList: [
+                            "Introduction to ML",
+                            "Supervised vs unsupervised",
+                            "Model evaluation"
+                        ],
+                        resources: [
+                            {type: "video", text: "ML for Analysts", link: "https://www.youtube.com/watch?v=NWONeJKn6kc"},
+                            {type: "interactive", text: "Google's ML Course", link: "https://developers.google.com/machine-learning/crash-course"},
+                            {type: "library", text: "Scikit-learn Basics", link: "https://scikit-learn.org/stable/tutorial/basic/tutorial.html"}
+                        ]
+                    },
+                    {
+                        week: "Week 9",
+                        title: "Specializations",
+                        topicsList: [
+                            "Marketing Analytics",
+                            "Financial Analytics",
+                            "Healthcare Analytics"
+                        ],
+                        resources: [
+                            {type: "case", text: "Case Studies", link: "https://www.kaggle.com/datasets/tags/case-studies"},
+                            {type: "video", text: "Expert Interviews", link: "https://www.youtube.com/c/DataCamp"},
+                            {type: "dataset", text: "Domain Data", link: "https://github.com/awesomedata/awesome-public-datasets"}
+                        ]
+                    }
+                ]
+            }
+        };
+
+        // Data for projects with dataset links
+        const projectsData = [
+            {
+                title: "Sales Data Analysis",
+                level: "beginner",
+                objective: "Analyze company sales data using Excel",
+                tasks: [
+                    "Clean raw sales data",
+                    "Create pivot tables for monthly sales",
+                    "Identify top 10 products",
+                    "Create visualization charts"
+                ],
+                tools: ["Excel", "CSV dataset", "Pivot Charts"],
+                datasetLink: "https://www.kaggle.com/datasets/kyanyoga/sample-sales-data",
+                datasetText: "Download Sales Dataset"
+            },
+            {
+                title: "Customer Segmentation",
+                level: "beginner",
+                objective: "Group customers based on purchase behavior",
+                tasks: [
+                    "Query customer database with SQL",
+                    "Calculate RFM scores",
+                    "Create customer segments",
+                    "Export results for reporting"
+                ],
+                tools: ["SQL", "Excel", "RFM Analysis"],
+                datasetLink: "https://www.kaggle.com/datasets/carrie1/ecommerce-data",
+                datasetText: "E-commerce Customer Data"
+            },
+            {
+                title: "E-commerce Analytics Dashboard",
+                level: "intermediate",
+                objective: "Build interactive dashboard for e-commerce data",
+                tasks: [
+                    "Extract data using SQL queries",
+                    "Clean and transform with Pandas",
+                    "Build 5-key metric dashboard",
+                    "Add filters and slicers for interactivity"
+                ],
+                tools: ["Python", "Power BI", "SQL", "Pandas"],
+                datasetLink: "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
+                datasetText: "Brazilian E-commerce Dataset"
+            },
+            {
+                title: "A/B Test Analysis",
+                level: "intermediate",
+                objective: "Analyze marketing campaign results",
+                tasks: [
+                    "Load experiment data",
+                    "Calculate conversion rates",
+                    "Perform statistical testing",
+                    "Create visual report with recommendations"
+                ],
+                tools: ["Python", "Statistics", "Matplotlib", "Jupyter"],
+                datasetLink: "https://www.kaggle.com/datasets/zhangluyuan/ab-testing",
+                datasetText: "A/B Testing Dataset"
+            },
+            {
+                title: "Predictive Sales Forecasting",
+                level: "advanced",
+                objective: "Predict next quarter sales using ML",
+                tasks: [
+                    "Time series analysis",
+                    "Feature engineering",
+                    "Build regression model",
+                    "Validate and test predictions"
+                ],
+                tools: ["Python", "Scikit-learn", "Pandas", "Statsmodels"],
+                datasetLink: "https://www.kaggle.com/datasets/felixzhao/productdemandforecasting",
+                datasetText: "Product Demand Forecasting Data"
+            },
+            {
+                title: "End-to-End Analytics Pipeline",
+                level: "advanced",
+                objective: "Complete analytics solution from data to dashboard",
+                tasks: [
+                    "Design database schema",
+                    "Build ETL pipeline",
+                    "Create ML model",
+                    "Deploy dashboard and document process"
+                ],
+                tools: ["SQL", "Python", "Power BI", "GitHub", "ETL"],
+                datasetLink: "https://www.kaggle.com/datasets/imoore/60k-stack-overflow-questions-with-quality-rate",
+                datasetText: "Stack Overflow Questions Dataset"
+            }
+        ];
+
+        // Data for progress tracker
+        const progressData = [
+            {id: 1, name: "Complete Basic Excel Functions", completed: true},
+            {id: 2, name: "Learn SQL Basics (SELECT, WHERE, JOIN)", completed: true},
+            {id: 3, name: "Complete Sales Data Analysis Project", completed: false},
+            {id: 4, name: "Master Pandas for Data Manipulation", completed: false},
+            {id: 5, name: "Build Interactive Dashboard with Power BI", completed: false},
+            {id: 6, name: "Complete A/B Test Analysis Project", completed: false},
+            {id: 7, name: "Learn ML Basics for Analytics", completed: false},
+            {id: 8, name: "Complete End-to-End Analytics Pipeline", completed: false}
+        ];
+
+        // DOM Elements
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const levelCards = document.getElementById('levelCards');
+        const projectsContainer = document.getElementById('projectsContainer');
+        const progressContainer = document.getElementById('progressContainer');
+
+        // Mobile menu toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Tab switching functionality
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all tabs
+                tabBtns.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked tab
+                btn.classList.add('active');
+                
+                // Display the selected level
+                const level = btn.getAttribute('data-level');
+                displayLevel(level);
+            });
+        });
+
+        // Display learning level content
+        function displayLevel(level) {
+            const data = learningData[level];
+            
+            let html = `
+                <div class="level-card ${data.color}">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="level-title">${data.title}</h3>
+                            <div class="duration">
+                                <i class="far fa-clock"></i>
+                                <span>${data.duration}</span>
+                            </div>
+                        </div>
+                        <i class="fas fa-graduation-cap" style="font-size: 2.5rem; opacity: 0.9;"></i>
+                    </div>
+                    <div class="card-content">
+            `;
+            
+            data.topics.forEach(topic => {
+                html += `
+                    <div class="week-topic">
+                        <div class="week-title">
+                            <i class="far fa-calendar-alt"></i>
+                            <span>${topic.week}</span>
+                        </div>
+                        <h4 class="topic-name">${topic.title}</h4>
+                        <ul style="padding-left: 1.2rem; margin-bottom: 0.5rem;">
+                `;
+                
+                topic.topicsList.forEach(item => {
+                    html += `<li>${item}</li>`;
+                });
+                
+                html += `
+                        </ul>
+                        <div class="resources">
+                `;
+                
+                topic.resources.forEach(resource => {
+                    let icon = 'fa-external-link-alt';
+                    if (resource.type === 'video') icon = 'fa-video';
+                    if (resource.type === 'tool') icon = 'fa-tools';
+                    if (resource.type === 'interactive') icon = 'fa-mouse-pointer';
+                    if (resource.type === 'practice') icon = 'fa-laptop-code';
+                    if (resource.type === 'dataset') icon = 'fa-database';
+                    if (resource.type === 'cheatsheet') icon = 'fa-file-contract';
+                    if (resource.type === 'book') icon = 'fa-book';
+                    if (resource.type === 'case') icon = 'fa-briefcase';
+                    if (resource.type === 'library') icon = 'fa-code';
+                    if (resource.type === 'article') icon = 'fa-newspaper';
+                    
+                    html += `
+                        <a href="${resource.link}" target="_blank" class="resource-link">
+                            <i class="fas ${icon}"></i>
+                            <span>${resource.text}</span>
+                        </a>
+                    `;
+                });
+                
+                html += `</div></div>`;
+            });
+            
+            html += `</div></div>`;
+            levelCards.innerHTML = html;
+        }
+
+        // Display projects
+        function displayProjects() {
+            let html = '';
+            
+            projectsData.forEach(project => {
+                html += `
+                    <div class="project-card">
+                        <div class="project-header">
+                            <span class="project-level ${project.level}-level">${project.level.toUpperCase()}</span>
+                            <h3>${project.title}</h3>
+                        </div>
+                        <div class="project-body">
+                            <p><strong>Objective:</strong> ${project.objective}</p>
+                            <div class="project-tasks">
+                                <strong>Tasks to complete:</strong>
+                `;
+                
+                project.tasks.forEach(task => {
+                    html += `
+                        <div class="task-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>${task}</span>
+                        </div>
+                    `;
+                });
+                
+                html += `
+                            </div>
+                            <div class="project-tools">
+                                <strong>Tools:</strong>
+                `;
+                
+                project.tools.forEach(tool => {
+                    html += `<span class="tool-tag">${tool}</span>`;
+                });
+                
+                html += `
+                            </div>
+                            <a href="${project.datasetLink}" target="_blank" class="dataset-link">
+                                <i class="fas fa-download"></i>
+                                ${project.datasetText}
+                            </a>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            projectsContainer.innerHTML = html;
+        }
+
+        // Display progress tracker
+        function displayProgress() {
+            let html = '';
+            const total = progressData.length;
+            const completed = progressData.filter(item => item.completed).length;
+            const progressPercent = Math.round((completed / total) * 100);
+            
+            html += `
+                <div style="text-align: center; margin-bottom: 1.5rem;">
+                    <h3>Overall Progress: ${progressPercent}%</h3>
+                    <div style="background-color: var(--light-gray); height: 15px; border-radius: 7.5px; margin: 1rem 0;">
+                        <div style="width: ${progressPercent}%; background-color: var(--primary); height: 100%; border-radius: 7.5px;"></div>
+                    </div>
+                    <p>${completed} of ${total} topics completed</p>
+                </div>
+            `;
+            
+            progressData.forEach(item => {
+                html += `
+                    <div class="progress-item">
+                        <div class="progress-info">
+                            <input type="checkbox" class="progress-checkbox" id="progress-${item.id}" ${item.completed ? 'checked' : ''}>
+                            <label for="progress-${item.id}">${item.name}</label>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${item.completed ? '100%' : '0%'}"></div>
+                        </div>
+                        <span>${item.completed ? 'Completed' : 'Pending'}</span>
+                    </div>
+                `;
+            });
+            
+            progressContainer.innerHTML = html;
+            
+            // Add event listeners to checkboxes
+            document.querySelectorAll('.progress-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const id = this.id.split('-')[1];
+                    const fillBar = this.closest('.progress-item').querySelector('.progress-fill');
+                    
+                    if (this.checked) {
+                        fillBar.style.width = '100%';
+                        this.nextElementSibling.style.textDecoration = 'line-through';
+                        this.nextElementSibling.style.opacity = '0.7';
+                    } else {
+                        fillBar.style.width = '0%';
+                        this.nextElementSibling.style.textDecoration = 'none';
+                        this.nextElementSibling.style.opacity = '1';
+                    }
+                    
+                    // Update overall progress
+                    updateOverallProgress();
+                });
+            });
+        }
+
+        // Update overall progress
+        function updateOverallProgress() {
+            const checkboxes = document.querySelectorAll('.progress-checkbox');
+            const total = checkboxes.length;
+            const completed = Array.from(checkboxes).filter(cb => cb.checked).length;
+            const progressPercent = Math.round((completed / total) * 100);
+            
+            const progressSection = document.querySelector('.progress-section .progress-container');
+            if (progressSection) {
+                const progressHeader = progressSection.querySelector('div');
+                if (progressHeader) {
+                    progressHeader.innerHTML = `
+                        <div style="text-align: center; margin-bottom: 1.5rem;">
+                            <h3>Overall Progress: ${progressPercent}%</h3>
+                            <div style="background-color: var(--light-gray); height: 15px; border-radius: 7.5px; margin: 1rem 0;">
+                                <div style="width: ${progressPercent}%; background-color: var(--primary); height: 100%; border-radius: 7.5px;"></div>
+                            </div>
+                            <p>${completed} of ${total} topics completed</p>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Initialize the page
+        function init() {
+            // Display default level (basic)
+            displayLevel('basic');
+            
+            // Display projects
+            displayProjects();
+            
+            // Display progress tracker
+            displayProgress();
+            
+            // Set active nav link based on scroll position
+            window.addEventListener('scroll', setActiveNavLink);
+        }
+
+        // Set active navigation link based on scroll position
+        function setActiveNavLink() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
